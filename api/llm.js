@@ -1,7 +1,39 @@
+const RATE_WINDOW_MS = 60 * 1000;
+const MAX_REQUESTS_PER_WINDOW = 20;
+const rateBuckets = new Map();
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  if (rateBuckets.size > 500) {
+    for (const [k, entry] of rateBuckets) {
+      if (now - entry.start > RATE_WINDOW_MS) rateBuckets.delete(k);
+    }
+  }
+  const bucket = rateBuckets.get(ip);
+  if (!bucket || now - bucket.start > RATE_WINDOW_MS) {
+    rateBuckets.set(ip, { start: now, count: 1 });
+    return { allowed: true, remaining: MAX_REQUESTS_PER_WINDOW - 1 };
+  }
+  if (bucket.count >= MAX_REQUESTS_PER_WINDOW) {
+    const retryAfter = Math.max(1, Math.ceil((RATE_WINDOW_MS - (now - bucket.start)) / 1000));
+    return { allowed: false, retryAfter };
+  }
+  bucket.count += 1;
+  return { allowed: true, remaining: MAX_REQUESTS_PER_WINDOW - bucket.count };
+}
+
 module.exports = async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
+  }
+
+  const fwd = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  const clientIp = fwd || req.headers['x-real-ip'] || req.socket?.remoteAddress || 'unknown';
+  const rl = checkRateLimit(clientIp);
+  if (!rl.allowed) {
+    res.setHeader('Retry-After', String(rl.retryAfter));
+    return res.status(429).json({ error: 'Too many AI requests. Please wait a minute and try again.' });
   }
 
   const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {});

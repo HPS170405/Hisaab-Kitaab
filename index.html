@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Hisaab Kitaaab — MI vs CSK Live Contest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hisaab Kitaaab — MI vs CSK Replay</title>
   <style>
     :root {
       --bg-page: #eceff4;
@@ -1034,7 +1034,7 @@
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" data-tab="duel">Live Duel</button>
+      <button class="tab-btn active" data-tab="duel">Replay Duel</button>
       <button class="tab-btn" data-tab="settle">Settle It</button>
       <button class="tab-btn" data-tab="how">How It Works</button>
     </div>
@@ -1138,84 +1138,99 @@
           <div class="web-col">
             <!-- Turning Points -->
             <section class="card">
-              <div class="card-hdr">
-                <div class="card-title">Turning Points</div>
-                <div class="card-sub" id="timelineTag">Biggest 3 swings</div>
+              <div class="card-hdr" style="margin-bottom:0;">
+                <div>
+                  <div class="card-title">Turning Points</div>
+                  <div class="card-sub" id="timelineTag">Biggest 3 swings</div>
+                </div>
+                <button class="btn-link" id="btnToggleTimeline">Show</button>
               </div>
-              <div class="tp-list" id="timelineList"></div>
+              <div id="timelineBody" style="display:none;margin-top:10px;">
+                <div class="tp-list" id="timelineList"></div>
+              </div>
             </section>
 
             <!-- Differentials -->
             <section class="card">
-              <div class="card-hdr">
+              <div class="card-hdr" style="margin-bottom:0;">
                 <div class="card-title">Who Decides It</div>
-                <button class="btn-link" id="btnToggleShared">Show 4 shared</button>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <button class="btn-link" id="btnToggleShared" style="display:none;">Show 4 shared</button>
+                  <button class="btn-link" id="btnToggleDiff">Show</button>
+                </div>
               </div>
-              <div class="rival-pills" id="rivalSwitcher" style="display:none;"></div>
-              <div class="diff-cols">
-                <span>Player</span>
-                <span id="diffMultHdr">You / Parth</span>
-                <span>Pts</span>
-                <span>Net</span>
+              <div id="diffBody" style="display:none;margin-top:10px;">
+                <div class="rival-pills" id="rivalSwitcher" style="display:none;"></div>
+                <div class="diff-cols">
+                  <span>Player</span>
+                  <span id="diffMultHdr">You / Parth</span>
+                  <span>Pts</span>
+                  <span>Net</span>
+                </div>
+                <div class="diff-rows" id="diffList"></div>
               </div>
-              <div class="diff-rows" id="diffList"></div>
             </section>
 
             <!-- Group Chat, Banter & Optional AI Roast -->
             <section class="card">
-              <div class="card-hdr">
+              <div class="card-hdr" style="margin-bottom:0;">
                 <div>
                   <div class="card-title">Group Chat</div>
                   <div class="card-sub">Chat with friends · live reactions</div>
                 </div>
-                <button class="btn-link" id="btnClearChat" style="display:none;">Clear chat</button>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <button class="btn-link" id="btnClearChat" style="display:none;">Clear</button>
+                  <button class="btn-link" id="btnToggleChat">Show</button>
+                </div>
               </div>
-              <div class="banter-list" id="banterFeed"></div>
-              <div class="chat-composer">
-                <div class="chat-senders" id="chatSenders"></div>
-                <div class="chat-quick" id="chatQuickRow">
-                  <button type="button" class="chat-rx" data-rx="🔥 Kya ball hai!">🔥 Kya ball hai!</button>
-                  <button type="button" class="chat-rx" data-rx="😂 Gaya boss!">😂 Gaya boss!</button>
-                  <button type="button" class="chat-rx" data-rx="💙 MI jeetega!">💙 MI jeetega!</button>
-                  <button type="button" class="chat-rx" data-rx="💛 Whistle Podu!">💛 Whistle Podu!</button>
+              <div id="chatBody" style="display:none;margin-top:10px;">
+                <div class="banter-list" id="banterFeed"></div>
+                <div class="chat-composer">
+                  <div class="chat-senders" id="chatSenders"></div>
+                  <div class="chat-quick" id="chatQuickRow">
+                    <button type="button" class="chat-rx" data-rx="🔥 Kya ball hai!">🔥 Kya ball hai!</button>
+                    <button type="button" class="chat-rx" data-rx="😂 Gaya boss!">😂 Gaya boss!</button>
+                    <button type="button" class="chat-rx" data-rx="💙 MI jeetega!">💙 MI jeetega!</button>
+                    <button type="button" class="chat-rx" data-rx="💛 Whistle Podu!">💛 Whistle Podu!</button>
+                  </div>
+                  <form class="chat-form" id="chatForm">
+                    <input class="chat-input" id="chatInput" type="text" maxlength="220" placeholder="Message as YOU..." autocomplete="off" />
+                    <button type="submit" class="chat-send" id="btnSendChat">Send</button>
+                  </form>
                 </div>
-                <form class="chat-form" id="chatForm">
-                  <input class="chat-input" id="chatInput" type="text" maxlength="220" placeholder="Message as YOU..." autocomplete="off" />
-                  <button type="submit" class="chat-send" id="btnSendChat">Send</button>
-                </form>
-              </div>
-              <div class="roast-wrap">
-                <div class="roast-btns">
-                  <button class="btn-primary" id="btnRoast">🔥 Roast Parth</button>
-                  <button class="btn-secondary" id="btnCopyRoast" style="display:none;">📋 Copy</button>
+                <div class="roast-wrap">
+                  <div class="roast-btns">
+                    <button class="btn-primary" id="btnRoast">🔥 Roast Parth</button>
+                    <button class="btn-secondary" id="btnCopyRoast" style="display:none;">📋 Copy</button>
+                  </div>
+                  <div class="roast-card" id="roastOutput" style="display:none;"></div>
+                  <div class="roast-foot">
+                    <span id="roastStatusText">Optional AI roast (group chat above works without it)</span>
+                  </div>
                 </div>
-                <div class="roast-card" id="roastOutput" style="display:none;"></div>
-                <div class="roast-foot">
-                  <span id="roastStatusText">Optional AI roast (group chat above works without it)</span>
-                  <span>
-                    <button class="btn-link" id="btnToggleTrace" style="display:none;margin-right:8px;">View steps</button>
-                    <button class="btn-link" id="btnResetPerm" style="display:none;">Reset permission</button>
-                  </span>
-                </div>
-                <div class="trace-box" id="agentTrace" style="display:none;"></div>
               </div>
             </section>
 
             <!-- Spoiler Shield -->
             <section class="card">
-              <div class="card-hdr">
+              <div class="card-hdr" style="margin-bottom:0;">
                 <div class="card-title">Spoiler Shield</div>
-                <span class="shield-count num" id="shieldBadge">🛡️ 0 held</span>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <span class="shield-count num" id="shieldBadge">🛡️ 0 held</span>
+                  <button class="btn-link" id="btnToggleShield">Show</button>
+                </div>
               </div>
-              <div class="slider-row">
-                <input type="range" id="lagSlider" min="0" max="60" step="4" value="20" />
-                <span class="card-sub num" id="lagVal" style="min-width:74px;text-align:right;font-weight:700;color:var(--text-primary);">20s (5 balls)</span>
+              <div id="shieldBody" style="display:none;margin-top:10px;">
+                <div class="slider-row">
+                  <input type="range" id="lagSlider" min="0" max="60" step="4" value="20" />
+                  <span class="card-sub num" id="lagVal" style="min-width:74px;text-align:right;font-weight:700;color:var(--text-primary);">20s (5 balls)</span>
+                </div>
+                <div class="shield-foot" id="shieldNote">
+                  <span>Holding alerts 20s ahead of your stream</span>
+                  <button class="btn-link" id="btnPeekSpoilers">Peek</button>
+                </div>
+                <div id="spoilerPeek" style="display:none;margin-top:6px;font-size:11px;color:var(--text-secondary);"></div>
               </div>
-              <div class="shield-foot" id="shieldNote">
-                <span>Holding alerts 20s ahead of your stream</span>
-                <button class="btn-link" id="btnPeekSpoilers">Peek</button>
-              </div>
-              <div id="spoilerPeek" style="display:none;margin-top:6px;font-size:11px;color:var(--text-secondary);"></div>
             </section>
           </div>
         </div>
@@ -1243,7 +1258,6 @@
                 <button type="button" class="q-chip" data-q="Compare everyone's total points">Compare everyone</button>
                 <button type="button" class="q-chip" data-q="How many points did Bumrah's dots give?">Bumrah's dots</button>
                 <button type="button" class="q-chip" data-q="Who won the death overs (16-20)?">Death overs (16-20)</button>
-                <button type="button" class="q-chip" data-q="Did Virat Kohli score a century?">Invalid query test</button>
               </div>
             </section>
 
@@ -2393,20 +2407,13 @@
     }
 
     async function agent(granted, triggerSource = 'manual') {
-      const btn = el('btnRoast'), out = el('roastOutput'), traceEl = el('agentTrace'), status = el('roastStatusText'), copyBtn = el('btnCopyRoast');
-      el('btnResetPerm').style.display = 'inline';
-      el('btnToggleTrace').style.display = 'inline';
+      const btn = el('btnRoast'), out = el('roastOutput'), status = el('roastStatusText'), copyBtn = el('btnCopyRoast');
       el('btnRoast').textContent = `🔥 Roast ${getFocusedRival().name}`;
 
       function runLocalAgent() {
         const st = AGENT_TOOLS.get_duel_state(currentBall);
         const sw = AGENT_TOOLS.get_swing(currentBall);
         const diffs = AGENT_TOOLS.get_differentials(currentBall);
-        const traceLines = [
-          `get_duel_state(${currentBall}) -> ${st.score}, lead=${st.lead_vs_rival}, win=${st.group_win_chance_pct}%`,
-          `get_swing(${currentBall}) -> swing=${sw.win_swing_pct}%, big=${sw.is_big_swing}`,
-          `get_differentials(${currentBall}) -> ${diffs[0]?.player} (${diffs[0]?.net_vs_rival})`
-        ];
         let decision = 'SILENCE', msg = '';
         const rivalTeam = getFocusedRival().supportTeam || 'CSK';
         if (currentBall === 0 || (!sw.is_big_swing && Math.abs(sw.point_delta) < 6 && triggerSource === 'auto')) {
@@ -2427,8 +2434,6 @@
         lastRoastText = msg;
         out.textContent = msg;
         out.style.display = 'block';
-        traceEl.textContent = traceLines.join('\n');
-        traceEl.style.display = showTrace ? 'block' : 'none';
         copyBtn.style.display = decision === 'SILENCE' ? 'none' : 'inline-flex';
         status.textContent = `${decision.toLowerCase()} · ${granted ? 'offline fallback' : 'offline mode'}`;
       }
@@ -2437,14 +2442,13 @@
 
       btn.disabled = true; btn.textContent = 'Thinking...';
       const sysPrompt = `You are Hisaab Kitaaab's Banter Agent. Tools: get_duel_state, get_swing, get_differentials. Reply ONLY JSON: {"type":"tool","name":...} or {"type":"final","decision":"ROAST"|"CONSOLATION"|"SILENCE","message":"<=25 word Hinglish WhatsApp line with 2-3 fitting emojis, or empty if SILENCE"}.`;
-      const history = [`Ball ${currentBall}/120 (${triggerSource}).`], trace = [];
+      const history = [`Ball ${currentBall}/120 (${triggerSource}).`];
       try {
         for (let step = 0; step < 4; step++) {
           const raw = await callClaudeRaw(sysPrompt, history.join('\n\n'), 180);
           const parsed = JSON.parse(raw.match(/\{[\s\S]*\}/)[0]);
           if (parsed.type === 'tool' && AGENT_TOOLS[parsed.name]) {
             const res = AGENT_TOOLS[parsed.name](currentBall);
-            trace.push(`${parsed.name}() -> ${JSON.stringify(res)}`);
             history.push(`Tool ${parsed.name}: ${JSON.stringify(res)}`);
           } else if (parsed.type === 'final') {
             const dec = parsed.decision || 'ROAST';
@@ -2452,8 +2456,6 @@
             lastRoastText = msg;
             out.textContent = msg;
             out.style.display = 'block';
-            traceEl.textContent = trace.join('\n') || 'Direct response';
-            traceEl.style.display = showTrace ? 'block' : 'none';
             copyBtn.style.display = dec === 'SILENCE' ? 'none' : 'inline-flex';
             status.textContent = `${dec.toLowerCase()} · ${getProviderLabel()}`;
             return;
@@ -2768,7 +2770,19 @@
     el('lagSlider').addEventListener('input', renderSpoilerShield);
     el('btnPeekSpoilers').addEventListener('click', () => { peekSpoilers = !peekSpoilers; el('btnPeekSpoilers').textContent = peekSpoilers ? 'Hide' : 'Peek'; renderSpoilerShield(); });
     el('btnToggleLedger').addEventListener('click', () => { showLedger = !showLedger; el('ledgerWrap').style.display = showLedger ? 'block' : 'none'; el('btnToggleLedger').textContent = showLedger ? 'Hide' : 'Show recent'; if (showLedger) renderLedger(); });
-    el('btnToggleTrace').addEventListener('click', () => { showTrace = !showTrace; el('agentTrace').style.display = showTrace ? 'block' : 'none'; el('btnToggleTrace').textContent = showTrace ? 'Hide steps' : 'View steps'; });
+    const wireCardToggle = (btnId, bodyId, extraOnOpen) => {
+      el(btnId).addEventListener('click', () => {
+        const body = el(bodyId);
+        const open = body.style.display === 'none';
+        body.style.display = open ? 'block' : 'none';
+        el(btnId).textContent = open ? 'Hide' : 'Show';
+        if (extraOnOpen) extraOnOpen(open);
+      });
+    };
+    wireCardToggle('btnToggleTimeline', 'timelineBody');
+    wireCardToggle('btnToggleDiff', 'diffBody', (open) => { el('btnToggleShared').style.display = open ? 'inline' : 'none'; });
+    wireCardToggle('btnToggleChat', 'chatBody');
+    wireCardToggle('btnToggleShield', 'shieldBody');
     el('btnClearSettle').addEventListener('click', () => { settleHistoryItems.length = 0; renderSettleHistory(); });
     el('btnCatchMeUp').addEventListener('click', () => requestPermissionOrRun((granted) => runCatchMeUp(granted)));
     el('btnRoast').addEventListener('click', () => requestPermissionOrRun((granted) => agent(granted, 'manual')));
@@ -2810,7 +2824,6 @@
 
     el('btnPermGrant').addEventListener('click', () => { claudeApiKey = el('claudeKeyInput').value.trim(); claudePermission = 'granted'; el('permModal').classList.remove('open'); if (pendingAction) { const fn = pendingAction; pendingAction = null; fn(true); } });
     el('btnPermRefuse').addEventListener('click', () => { claudePermission = 'refused'; el('permModal').classList.remove('open'); if (pendingAction) { const fn = pendingAction; pendingAction = null; fn(false); } });
-    el('btnResetPerm').addEventListener('click', () => { claudePermission = null; el('roastStatusText').textContent = 'Permission reset'; el('btnResetPerm').style.display = 'none'; });
     el('btnCopyRoast').addEventListener('click', async () => { if (!lastRoastText) return; try { await navigator.clipboard.writeText(lastRoastText); el('btnCopyRoast').textContent = '✅ Copied'; setTimeout(() => (el('btnCopyRoast').textContent = '📋 Copy'), 1400); } catch {} });
 
     el('btnTheme').addEventListener('click', () => {
@@ -2835,6 +2848,7 @@
     el('btnCloseAiModal').addEventListener('click', () => el('aiModal').classList.remove('open'));
     ['aiModal', 'permModal', 'addFriendModal'].forEach(mid => el(mid).addEventListener('click', (e) => { if (e.target === el(mid)) el(mid).classList.remove('open'); }));
 
+    pc[0] = getSim500(0).h2h;
     renderAll();
     recomputeTimelineAsync(() => { renderHero(H[currentBall]); renderTimeline(); renderBanterFeed(); });
   </script>
