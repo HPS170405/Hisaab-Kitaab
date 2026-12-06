@@ -4,7 +4,7 @@
 
 Once a fantasy contest locks at the toss, normal scorecards stop answering the only questions your friends actually care about: *Who is winning the group right now, what is your real chance of finishing ahead from this exact ball, and which player outcome helps you most on the next delivery?*
 
-**Hisaab Kitaaab** layers a real-time fantasy intelligence cockpit on top of the 120-ball IPL 2019 Final chase — combining differential math, a trained historical ball-outcome model, friend-to-friend group chat, spoiler protection, and deterministic Q&A where exact numbers always come from code rather than an LLM.
+**Hisaab Kitaaab** turns those post-toss hours into a live, interactive duel. It automatically cancels out the players you and your friends share, updates your exact win chance after every ball, shows what to cheer for on the next delivery, and gives your group one place to chat, protect against stream spoilers, and settle bets with real match stats.
 
 ---
 
