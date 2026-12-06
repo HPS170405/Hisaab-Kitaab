@@ -1,16 +1,20 @@
 # Hisaab Kitaaab
 
-> Post-lock fantasy cricket companion for live group duels, win-probability swings, and ball-by-ball banter — built on the **IPL 2019 Final (MI 149/8 vs CSK 148/7)**.
+> **Post-lock fantasy cricket companion for live group duels, win-probability swings, and ball-by-ball banter — built on the IPL 2019 Final (MI 149/8 vs CSK 148/7).**
+
+Once a fantasy contest locks at the toss, normal scorecards stop answering the only questions your friends actually care about: *Who is winning the group right now, what is your real chance of finishing ahead from this exact ball, and which player outcome helps you most on the next delivery?*
+
+**Hisaab Kitaaab** layers a real-time fantasy intelligence cockpit on top of the 120-ball IPL 2019 Final chase — combining differential math, a trained historical ball-outcome model, friend-to-friend group chat, spoiler protection, and deterministic Q&A where exact numbers always come from code rather than an LLM.
 
 ---
 
 ## What It Does
 
-- **Live Group Duel (2–6 Friends):** Cancels out shared players, surfaces captain (`2x`) / vice-captain (`1.5x`) differentials, and tracks head-to-head leads.
-- **ML Win Probability:** Multinomial logistic regression + 500-run Monte Carlo simulation estimates win chances from every delivery.
-- **Ball-by-Ball Controls:** Scrub all 20 overs with **Prev / Play / Pause / Next / -1 Ov / +1 Ov**, clickable win-chance chart, **Full Scorecard**, and **What to Root For** next-ball outcomes.
-- **Group Chat & Settle It:** Chat directly with friends offline (plus optional AI roasts via `/api/llm`), and ask natural-language questions resolved deterministically against the 120-ball replay.
-- **Spoiler Shield & Views:** Set a 0–60s stream delay to hold back live spoilers; switch between **Website View**, **Mobile View**, and **Auto / Dark / Light** themes.
+- **Live Group Duel & Differentials (2–6 Friends):** Starts head-to-head (`YOU` supporting MI vs `Parth` supporting CSK) and lets you add up to 4 more friends (`+ Add Friend`) with custom Playing XIs. Shared picks cancel out automatically, exposing only captain (`2x`), vice-captain (`1.5x`), and unique player differentials plus the live tug-of-war lead.
+- **ML Win Probability & Turning Points:** A multinomial logistic regression predicts 7 delivery outcomes (`0`, `1`, `2`, `3`, `4`, `6`, `W`) from match context (`over_frac`, `wkts_frac`, `crr`, `rrr`, `is_pp`, `is_death`) and runs a **500-run Monte Carlo simulation** at every ball to track win % and surface the **biggest match-swing turning points**.
+- **Full Ball-by-Ball Controls & What to Root For:** Step through all 20 overs with **Prev / Play / Pause / Next / -1 Ov / +1 Ov**, speed controls (`1x`, `2x`, `4x`), a draggable over slider, and a clickable 20-over probability chart. **What to Root For** calculates exact win-chance deltas for the next delivery (`Dot`, `1`, `4`, `6`, `W`), alongside a toggleable **Full Match Scorecard** that auto-opens at the end of the chase.
+- **Direct Group Chat, Optional AI Roast & Settle It:** Chat directly with friends inside the **Group Chat** (switch senders, drop quick Hinglish emoji reactions, save messages locally) with **zero API key required**, or trigger optional AI **Roast** / **Catch Me Up** recaps via `/api/llm`. The **Settle It** tab answers league questions (*"Most captain points?"*, *"Death overs winner?"*) via structured JSON queries executed directly against the 120-ball replay table.
+- **Spoiler Shield & Responsive Views:** Set your broadcast stream delay (`0–60s`) so ahead-of-stream boundaries and wickets are held safely with a **Peek** toggle until you catch up. Switch anytime between **Website View** and **Mobile View**, as well as **Auto / Dark / Light** themes.
 
 ---
 
