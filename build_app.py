@@ -7,11 +7,14 @@ with open("model.json", encoding="utf-8") as f:
     model_json = json.load(f)
 
 html_template = r"""<!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hisaab Kitaaab — MI vs CSK Replay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" />
   <style>
     :root {
       --bg-page: #eceff4;
@@ -19,99 +22,99 @@ html_template = r"""<!DOCTYPE html>
       --bg-card: #ffffff;
       --bg-sub: #f6f7f9;
       --bg-hover: #eef0f4;
-      --text-primary: #14171c;
-      --text-secondary: #4e5664;
-      --text-muted: #7a8394;
-      --border: #e4e7ed;
-      --border-strong: #d1d6e0;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --border-strong: #d1d5db;
       --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.04), 0 4px 12px rgba(16, 24, 40, 0.05);
       --shadow-dock: 0 -8px 28px rgba(16, 24, 40, 0.09);
       --bg-sticky: rgba(255, 255, 255, 0.90);
       --bg-dock: rgba(255, 255, 255, 0.94);
 
-      --brand-red: #d90018;
+      --brand-red: #E5092D;
       --brand-red-deep: #9c0012;
-      --header-bg: radial-gradient(120% 90% at 92% 8%, rgba(255, 255, 255, 0.14) 0%, transparent 52%), linear-gradient(160deg, #d80018 0%, #980012 72%, #5e000b 100%);
+      --header-bg: radial-gradient(110% 100% at 95% 0%, rgba(229, 9, 45, 0.24) 0%, transparent 55%), linear-gradient(135deg, #12161E 0%, #211017 58%, #3B0B17 100%);
 
-      --you: #009e73;
-      --you-bg: #eaf8f3;
-      --you-border: #b7ebd9;
+      --you: #10B981;
+      --you-bg: #eafaf4;
+      --you-border: #a7f3d0;
 
-      --rival: #e06300;
-      --rival-bg: #fff3ea;
-      --rival-border: #ffd6b5;
+      --rival: #FF8C42;
+      --rival-bg: #fff4ec;
+      --rival-border: #fed7aa;
 
       --mi-bg: #004ba0;
       --mi-fg: #ffffff;
       --csk-bg: #f9cd05;
       --csk-fg: #1b2230;
 
-      --warn: #c87000;
-      --warn-bg: #fff8eb;
-      --danger: #d91b3a;
-      --danger-bg: #fff0f3;
+      --warn: #d97706;
+      --warn-bg: #fffbeb;
+      --danger: #E5092D;
+      --danger-bg: #fff1f2;
     }
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme="light"]) {
-        --bg-page: #090b0f;
-        --bg-shell: #101319;
-        --bg-card: #171b23;
-        --bg-sub: #1e242f;
-        --bg-hover: #252c39;
-        --text-primary: #f1f4f8;
-        --text-secondary: #b6c0cf;
-        --text-muted: #7d8798;
-        --border: #242b38;
-        --border-strong: #323b4d;
-        --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.03);
-        --shadow-dock: 0 -10px 30px rgba(0, 0, 0, 0.55);
-        --bg-sticky: rgba(23, 27, 35, 0.88);
-        --bg-dock: rgba(23, 27, 35, 0.93);
+        --bg-page: #0B0E14;
+        --bg-shell: #0B0E14;
+        --bg-card: #161B22;
+        --bg-sub: #1E242E;
+        --bg-hover: #252D3A;
+        --text-primary: #F3F4F6;
+        --text-secondary: #B8C1CE;
+        --text-muted: #8B95A5;
+        --border: #262D3B;
+        --border-strong: #343E50;
+        --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+        --shadow-dock: 0 -10px 32px rgba(0, 0, 0, 0.62);
+        --bg-sticky: rgba(22, 27, 34, 0.90);
+        --bg-dock: rgba(22, 27, 34, 0.94);
 
-        --you: #12c794;
-        --you-bg: rgba(18, 199, 148, 0.12);
-        --you-border: rgba(18, 199, 148, 0.30);
+        --you: #10B981;
+        --you-bg: rgba(16, 185, 129, 0.13);
+        --you-border: rgba(16, 185, 129, 0.34);
 
-        --rival: #ff8a34;
-        --rival-bg: rgba(255, 138, 52, 0.12);
-        --rival-border: rgba(255, 138, 52, 0.30);
+        --rival: #FF8C42;
+        --rival-bg: rgba(255, 140, 66, 0.13);
+        --rival-border: rgba(255, 140, 66, 0.34);
 
-        --warn: #f0a430;
-        --warn-bg: rgba(240, 164, 48, 0.13);
-        --danger: #f24965;
-        --danger-bg: rgba(242, 73, 101, 0.13);
+        --warn: #f59e0b;
+        --warn-bg: rgba(245, 158, 11, 0.14);
+        --danger: #f43f5e;
+        --danger-bg: rgba(244, 63, 94, 0.14);
       }
     }
 
     :root[data-theme="dark"] {
-      --bg-page: #090b0f;
-      --bg-shell: #101319;
-      --bg-card: #171b23;
-      --bg-sub: #1e242f;
-      --bg-hover: #252c39;
-      --text-primary: #f1f4f8;
-      --text-secondary: #b6c0cf;
-      --text-muted: #7d8798;
-      --border: #242b38;
-      --border-strong: #323b4d;
-      --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.03);
-      --shadow-dock: 0 -10px 30px rgba(0, 0, 0, 0.55);
-      --bg-sticky: rgba(23, 27, 35, 0.88);
-      --bg-dock: rgba(23, 27, 35, 0.93);
+      --bg-page: #0B0E14;
+      --bg-shell: #0B0E14;
+      --bg-card: #161B22;
+      --bg-sub: #1E242E;
+      --bg-hover: #252D3A;
+      --text-primary: #F3F4F6;
+      --text-secondary: #B8C1CE;
+      --text-muted: #8B95A5;
+      --border: #262D3B;
+      --border-strong: #343E50;
+      --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+      --shadow-dock: 0 -10px 32px rgba(0, 0, 0, 0.62);
+      --bg-sticky: rgba(22, 27, 34, 0.90);
+      --bg-dock: rgba(22, 27, 34, 0.94);
 
-      --you: #12c794;
-      --you-bg: rgba(18, 199, 148, 0.12);
-      --you-border: rgba(18, 199, 148, 0.30);
+      --you: #10B981;
+      --you-bg: rgba(16, 185, 129, 0.13);
+      --you-border: rgba(16, 185, 129, 0.34);
 
-      --rival: #ff8a34;
-      --rival-bg: rgba(255, 138, 52, 0.12);
-      --rival-border: rgba(255, 138, 52, 0.30);
+      --rival: #FF8C42;
+      --rival-bg: rgba(255, 140, 66, 0.13);
+      --rival-border: rgba(255, 140, 66, 0.34);
 
-      --warn: #f0a430;
-      --warn-bg: rgba(240, 164, 48, 0.13);
-      --danger: #f24965;
-      --danger-bg: rgba(242, 73, 101, 0.13);
+      --warn: #f59e0b;
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --danger: #f43f5e;
+      --danger-bg: rgba(244, 63, 94, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -155,11 +158,11 @@ html_template = r"""<!DOCTYPE html>
       box-shadow: 0 20px 55px rgba(0, 0, 0, 0.32);
     }
 
-    /* Top Match Header (Dream11 style) */
+    /* Compact Dark-to-Burgundy Sports Header */
     .top-header {
       background: var(--header-bg);
       color: #ffffff;
-      padding: 13px 18px 14px;
+      padding: 8px 16px 9px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
@@ -167,7 +170,7 @@ html_template = r"""<!DOCTYPE html>
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 11px;
+      margin-bottom: 6px;
     }
 
     .brand {
@@ -177,16 +180,16 @@ html_template = r"""<!DOCTYPE html>
     }
 
     .brand-mark {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: #ffffff;
-      color: var(--brand-red);
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--brand-red);
+      color: #ffffff;
       display: grid;
       place-items: center;
       font-weight: 900;
-      font-size: 13px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
+      font-size: 12px;
+      box-shadow: 0 2px 10px rgba(229, 9, 45, 0.40);
     }
 
     .brand-name {
@@ -218,13 +221,16 @@ html_template = r"""<!DOCTYPE html>
     .hdr-btn:hover { background: rgba(255, 255, 255, 0.24); border-color: rgba(255, 255, 255, 0.36); }
 
     .score-strip {
-      background: rgba(10, 8, 12, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      border-radius: 12px;
-      padding: 10px 13px;
+      background: rgba(11, 14, 20, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 7px 11px;
       backdrop-filter: blur(8px);
+      transition: border-color 0.22s ease, box-shadow 0.22s ease;
     }
+    .score-strip.fx-wicket { animation: flashWicket 0.7s ease; }
+    .score-strip.fx-boundary { animation: flashBoundary 0.65s ease; }
 
     .score-top {
       display: flex;
@@ -240,7 +246,7 @@ html_template = r"""<!DOCTYPE html>
     }
 
     .team-code {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       padding: 1px 6px;
       border-radius: 4px;
@@ -249,19 +255,19 @@ html_template = r"""<!DOCTYPE html>
       align-self: center;
     }
 
-    .runs-big { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; }
-    .overs-sm { font-size: 11.5px; color: rgba(255, 255, 255, 0.78); font-weight: 500; }
-    .eq-text { font-size: 11.5px; font-weight: 700; color: #ffe58f; text-align: right; }
+    .runs-big { font-size: 20px; font-weight: 900; letter-spacing: -0.4px; }
+    .overs-sm { font-size: 11.5px; color: rgba(255, 255, 255, 0.78); font-weight: 600; }
+    .eq-text { font-size: 11.5px; font-weight: 700; color: #fde68a; text-align: right; }
 
     .crease-row {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      margin-top: 4px;
+      padding-top: 4px;
+      border-top: 1px solid rgba(255, 255, 255, 0.10);
       display: flex;
       justify-content: space-between;
       gap: 8px;
       font-size: 11px;
-      color: rgba(255, 255, 255, 0.86);
+      color: rgba(255, 255, 255, 0.88);
       flex-wrap: wrap;
     }
 
@@ -269,7 +275,7 @@ html_template = r"""<!DOCTYPE html>
       display: flex;
       align-items: center;
       gap: 5px;
-      margin-top: 7px;
+      margin-top: 5px;
     }
     .over-lbl { font-size: 10px; color: rgba(255, 255, 255, 0.65); font-weight: 600; margin-right: 2px; }
     .b-pill {
@@ -354,8 +360,8 @@ html_template = r"""<!DOCTYPE html>
     }
     @media (min-width: 860px) {
       body:not(.mobile-view) .feed { padding: 18px 20px; }
-      body:not(.mobile-view) .web-grid-duel { grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; }
-      body:not(.mobile-view) .web-grid-settle { grid-template-columns: 1.15fr 1fr; gap: 16px; align-items: start; }
+      body:not(.mobile-view) .web-grid-duel { grid-template-columns: 3fr 2fr; gap: 16px; align-items: start; }
+      body:not(.mobile-view) .web-grid-settle { grid-template-columns: 3fr 2fr; gap: 16px; align-items: start; }
       body:not(.mobile-view) .web-col { gap: 14px; }
     }
 
@@ -592,14 +598,46 @@ html_template = r"""<!DOCTYPE html>
     }
 
     .chart-wrap {
+      position: relative;
       margin-top: 10px;
-      padding: 9px 7px 3px;
+      padding: 10px 8px 3px;
       border-radius: 10px;
       background: var(--bg-sub);
       border: 1px solid var(--border);
     }
-    .chart-svg { width: 100%; height: 96px; display: block; cursor: pointer; touch-action: none; }
+    .chart-svg { width: 100%; height: 104px; display: block; cursor: crosshair; touch-action: none; }
     .chart-axis { display: flex; justify-content: space-between; font-size: 10px; color: var(--text-muted); padding: 2px 4px 2px; }
+    .chart-tooltip {
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 10;
+    }
+    @keyframes flashWicket {
+      0% { border-color: rgba(229, 9, 45, 0.85); box-shadow: 0 0 0 3px rgba(229, 9, 45, 0.25); }
+      100% { border-color: rgba(255, 255, 255, 0.12); box-shadow: none; }
+    }
+    @keyframes flashBoundary {
+      0% { border-color: rgba(16, 185, 129, 0.85); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.22); }
+      100% { border-color: rgba(255, 255, 255, 0.12); box-shadow: none; }
+    }
+    @keyframes popMetric {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .fx-pop { animation: popMetric 0.36s ease; }
 
     .hero-btns {
       display: grid;
@@ -1018,7 +1056,7 @@ html_template = r"""<!DOCTYPE html>
         </div>
         <div class="hdr-btns">
           <button class="hdr-btn" id="btnViewMode">Mobile View</button>
-          <button class="hdr-btn" id="btnTheme">Auto</button>
+          <button class="hdr-btn" id="btnTheme">Light</button>
         </div>
       </div>
 
@@ -1105,10 +1143,11 @@ html_template = r"""<!DOCTYPE html>
               </div>
 
               <div class="chart-wrap">
-                <svg class="chart-svg" id="probChart" viewBox="0 0 440 96" preserveAspectRatio="none"></svg>
+                <div class="chart-tooltip" id="chartTooltip" style="display:none;"></div>
+                <svg class="chart-svg" id="probChart" viewBox="0 0 440 104" preserveAspectRatio="none"></svg>
                 <div class="chart-axis">
                   <span>0 ov</span>
-                  <span>Tap anywhere on graph to jump</span>
+                  <span>Hover played balls · Tap anywhere to jump</span>
                   <span>20 ov</span>
                 </div>
               </div>
@@ -1500,7 +1539,7 @@ html_template = r"""<!DOCTYPE html>
     const BATTING_ORDER = ['fdp', 'wat', 'rai', 'ray', 'dho', 'bra', 'jad', 'tha', 'dch', 'harb', 'tah'];
     const BOWLERS_BY_OVER = Array.from({ length: 20 }, (_, ov) => MATCH_BALLS.find(b => b.over === ov).bowler);
     const SELECTABLE_CODES = ['wat', 'fdp', 'rai', 'ray', 'dho', 'bra', 'jad', 'tha', 'bum', 'mal', 'rch', 'kpa', 'mcc', 'har', 'qdk', 'dch'];
-    const FRIEND_COLORS = ['#009e73', '#e06300', '#7c3aed', '#0891b2', '#db2777', '#ca8a04'];
+    const FRIEND_COLORS = ['#10B981', '#FF8C42', '#7c3aed', '#0891b2', '#db2777', '#ca8a04'];
 
     const PRESETS = {
       csk_finishers: { name: 'Priya', supportTeam: 'CSK', cap: 'wat', vc: 'fdp', xi: ['wat', 'fdp', 'bum', 'bra', 'rai', 'dho', 'ray', 'mcc', 'jad', 'tha', 'qdk'] },
@@ -1510,11 +1549,11 @@ html_template = r"""<!DOCTYPE html>
 
     const FRIENDS = [
       {
-        id: 'you', name: 'YOU', supportTeam: 'MI', color: '#009e73', removable: false, cap: 'bum', vc: 'mal',
+        id: 'you', name: 'YOU', supportTeam: 'MI', color: '#10B981', removable: false, cap: 'bum', vc: 'mal',
         team: { bum: 2.0, mal: 1.5, kpa: 1.0, rch: 1.0, mcc: 1.0, har: 1.0, qdk: 1.0, wat: 1.0, jad: 1.0, tha: 1.0, dch: 1.0 }
       },
       {
-        id: 'parth', name: 'Parth', supportTeam: 'CSK', color: '#e06300', removable: false, cap: 'wat', vc: 'fdp',
+        id: 'parth', name: 'Parth', supportTeam: 'CSK', color: '#FF8C42', removable: false, cap: 'wat', vc: 'fdp',
         team: { wat: 2.0, fdp: 1.5, bra: 1.0, rai: 1.0, dho: 1.0, ray: 1.0, jad: 1.0, tha: 1.0, bum: 1.0, mcc: 1.0, har: 1.0 }
       }
     ];
@@ -1799,7 +1838,7 @@ html_template = r"""<!DOCTYPE html>
     };
 
     let currentBall = 0, currentTab = 'duel', isPlaying = false, playSpeed = 1, playTimer = null;
-    let showShared = false, peekSpoilers = false, showLedger = false, showTrace = false, themeMode = 'auto';
+    let showShared = false, peekSpoilers = false, showLedger = false, showTrace = false, themeMode = 'dark';
     let claudePermission = null, pendingAction = null, claudeApiKey = '', lastProviderLabel = 'Gemini', lastRoastText = '';
     const autoAgentHandled = new Set(), settleHistoryItems = [];
     const el = (id) => document.getElementById(id);
@@ -1905,6 +1944,14 @@ html_template = r"""<!DOCTYPE html>
 
     let showScorecardManual = null; // null = auto (opens at 120), true/false = manual override
     let isDraggingSlider = false;
+    let prevAnimBall = -1, prevLeadSide = null, prevYouPtsVal = 0, prevRivalPtsVal = 0;
+
+    function triggerFx(node, cls) {
+      if (!node || !node.classList) return;
+      node.classList.remove(cls);
+      void node.offsetWidth;
+      node.classList.add(cls);
+    }
 
     function renderAll() {
       const snap = H[currentBall];
@@ -1918,6 +1965,7 @@ html_template = r"""<!DOCTYPE html>
       renderBanterFeed();
       renderSettleContext(snap);
       renderDock();
+      prevAnimBall = currentBall;
     }
 
     function renderHeader(snap) {
@@ -1925,6 +1973,13 @@ html_template = r"""<!DOCTYPE html>
       el('hdrScore').textContent = `${snap.runs}/${snap.wickets}`;
       el('hdrOvers').textContent = `(${ovStr} ov)`;
       el('hdrSub').textContent = FRIENDS.length > 2 ? `MI vs CSK · ${FRIENDS.length}-Friend League` : 'MI vs CSK · IPL 2019 Final';
+
+      const strip = document.querySelector('.score-strip');
+      if (prevAnimBall !== -1 && currentBall > prevAnimBall && currentBall > 0) {
+        const lastB = MATCH_BALLS[currentBall - 1];
+        if (lastB.wicket) triggerFx(strip, 'fx-wicket');
+        else if (lastB.batRuns === 4 || lastB.batRuns === 6) triggerFx(strip, 'fx-boundary');
+      }
 
       const remRuns = Math.max(0, TARGET - snap.runs), remBalls = TOTAL_BALLS - currentBall;
       el('hdrNeed').textContent = currentBall === TOTAL_BALLS
@@ -2093,9 +2148,19 @@ html_template = r"""<!DOCTYPE html>
       el('tugRival').style.background = rival.color;
 
       const leadPill = el('duelLeadPill');
-      if (Math.abs(diff) < 0.05) { leadPill.className = 'lead-chip num'; leadPill.textContent = 'TIED'; }
-      else if (diff > 0) { leadPill.className = 'lead-chip you num'; leadPill.textContent = `You +${diff.toFixed(1)}`; }
+      const curLeadSide = Math.abs(diff) < 0.05 ? 'tied' : (diff > 0 ? 'you' : 'rival');
+      if (curLeadSide === 'tied') { leadPill.className = 'lead-chip num'; leadPill.textContent = 'TIED'; }
+      else if (curLeadSide === 'you') { leadPill.className = 'lead-chip you num'; leadPill.textContent = `You +${diff.toFixed(1)}`; }
       else { leadPill.className = 'lead-chip rival num'; leadPill.textContent = `${rival.name} +${Math.abs(diff).toFixed(1)}`; }
+
+      if (prevAnimBall !== -1 && currentBall !== prevAnimBall) {
+        if (youPts !== prevYouPtsVal) triggerFx(el('youPts'), 'fx-pop');
+        if (rivalPts !== prevRivalPtsVal) triggerFx(el('rivalPts'), 'fx-pop');
+        if (prevLeadSide && curLeadSide !== prevLeadSide) triggerFx(leadPill, 'fx-pop');
+      }
+      prevLeadSide = curLeadSide;
+      prevYouPtsVal = youPts;
+      prevRivalPtsVal = rivalPts;
 
       const clamped = Math.max(-50, Math.min(50, diff));
       el('tugYou').style.width = `${(50 + (clamped / 50) * 38).toFixed(1)}%`;
@@ -2104,28 +2169,47 @@ html_template = r"""<!DOCTYPE html>
       const dStr = currentBall === 0 ? '0/120' : (bDelta === 0 ? '0.0 pts' : `${bDelta > 0 ? '+' : ''}${bDelta.toFixed(1)} pts`);
       el('lastBallBanner').innerHTML = `<span>${snap.lastEvent}</span><span class="card-sub num">${dStr}</span>`;
 
-      const svg = el('probChart'), W = 440, Hh = 96, padX = 6, padY = 8;
+      const svg = el('probChart'), W = 440, Hh = 104, padX = 8, padY = 10;
       const plotW = W - padX * 2, plotH = Hh - padY * 2;
       const xFor = (b) => padX + (b / TOTAL_BALLS) * plotW;
       const yFor = (v) => padY + ((100 - v) / 100) * plotH;
 
-      let fullPath = '', playedPath = '';
+      let playedPath = '', areaPath = '', tpMarkers = '';
       if (curveReady) {
-        for (let b = 0; b <= TOTAL_BALLS; b++) {
-          const cmd = `${b === 0 ? 'M' : 'L'} ${xFor(b).toFixed(1)} ${yFor(pc[b]).toFixed(1)}`;
-          fullPath += cmd + ' ';
-          if (b <= currentBall) playedPath += cmd + ' ';
+        for (let b = 0; b <= currentBall; b++) {
+          const val = pc[b] !== null ? pc[b] : p;
+          const x = xFor(b).toFixed(1), y = yFor(val).toFixed(1);
+          playedPath += `${b === 0 ? 'M' : 'L'} ${x} ${y} `;
+          if (b > 0) {
+            const prevV = pc[b - 1] !== null ? pc[b - 1] : val;
+            const sw = val - prevV;
+            if (Math.abs(sw) >= 15) {
+              const mCol = sw > 0 ? 'var(--you)' : 'var(--rival)';
+              tpMarkers += `<circle cx="${x}" cy="${y}" r="3.1" fill="${mCol}" stroke="var(--bg-card)" stroke-width="1.2" />`;
+            }
+          }
+        }
+        if (currentBall > 0) {
+          areaPath = `${playedPath} L ${xFor(currentBall).toFixed(1)} ${(Hh - padY).toFixed(1)} L ${xFor(0).toFixed(1)} ${(Hh - padY).toFixed(1)} Z`;
         }
       }
       const curX = xFor(currentBall).toFixed(1), curY = yFor(p).toFixed(1);
       const lineCol = p >= (100 / FRIENDS.length) ? 'var(--you)' : 'var(--rival)';
 
       svg.innerHTML = `
+        <defs>
+          <linearGradient id="probAreaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${lineCol}" stop-opacity="0.24" />
+            <stop offset="100%" stop-color="${lineCol}" stop-opacity="0.01" />
+          </linearGradient>
+        </defs>
         <line x1="${padX}" y1="${yFor(50)}" x2="${W - padX}" y2="${yFor(50)}" stroke="var(--border-strong)" stroke-dasharray="3 3" stroke-width="1" />
-        ${fullPath ? `<path d="${pathSafe(fullPath)}" fill="none" stroke="var(--border-strong)" stroke-width="1.5" />` : ''}
-        ${playedPath ? `<path d="${pathSafe(playedPath)}" fill="none" stroke="${lineCol}" stroke-width="2.4" stroke-linecap="round" />` : ''}
-        <line x1="${curX}" y1="${padY}" x2="${curX}" y2="${Hh - padY}" stroke="${lineCol}" stroke-width="1" opacity="0.6" />
-        <circle cx="${curX}" cy="${curY}" r="4.2" fill="${lineCol}" stroke="var(--bg-card)" stroke-width="1.5" />
+        <text x="${padX + 2}" y="${(yFor(50) - 3).toFixed(1)}" fill="var(--text-muted)" font-size="8.5" font-weight="700">50%</text>
+        ${areaPath ? `<path d="${pathSafe(areaPath)}" fill="url(#probAreaGrad)" />` : ''}
+        ${playedPath ? `<path d="${pathSafe(playedPath)}" fill="none" stroke="${lineCol}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />` : ''}
+        ${tpMarkers}
+        <line x1="${curX}" y1="${padY}" x2="${curX}" y2="${Hh - padY}" stroke="${lineCol}" stroke-width="1" opacity="0.55" />
+        <circle cx="${curX}" cy="${curY}" r="4.5" fill="${lineCol}" stroke="var(--bg-card)" stroke-width="1.6" />
       `;
     }
 
@@ -2189,7 +2273,17 @@ html_template = r"""<!DOCTYPE html>
     function renderTimeline() {
       const list = el('timelineList');
       if (!curveReady) { list.innerHTML = `<div class="card-sub">Calculating swings...</div>`; return; }
-      list.innerHTML = top3Swings.map(sw => {
+      const soFar = [];
+      for (let j = 1; j <= currentBall; j++) {
+        soFar.push({ j, d: pc[j] - pc[j - 1] });
+      }
+      soFar.sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+      const topPlayed = soFar.slice(0, 3);
+      if (!topPlayed.length) {
+        list.innerHTML = `<div class="card-sub">Turning points appear as big swings happen in the chase.</div>`;
+        return;
+      }
+      list.innerHTML = topPlayed.map(sw => {
         const s = H[sw.j], col = sw.d >= 0 ? 'var(--you)' : 'var(--rival)';
         return `
           <div class="tp-row ${currentBall === sw.j ? 'cur' : ''}" data-jump="${sw.j}">
@@ -2276,26 +2370,28 @@ html_template = r"""<!DOCTYPE html>
       }
       localSwings.sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
       const topSoFar = localSwings.slice(0, 3);
+      const topDiff = AGENT_TOOLS.get_differentials(currentBall)[0];
 
       const templateRecap = () => {
         if (currentBall === 0) return `CSK chase hasn't started yet (0/0, target 150). Your win chance vs ${rival.name} opens at ${winP}%.`;
         const leadTxt = diff >= 0 ? `ahead of ${rival.name} by ${diff.toFixed(1)} pts` : `behind ${rival.name} by ${Math.abs(diff).toFixed(1)} pts`;
         const swTxt = topSoFar.length ? topSoFar.map(x => `${x.ov} (${x.d > 0 ? '+' : ''}${x.d}%: ${x.ev.replace(/^\d+\.\d+\s·\s/, '')})`).join('; ') : 'steady overs';
-        return `At ${formatOver(currentBall)} ov (CSK ${s.runs}/${s.wickets}), you are ${leadTxt} (${youPts.toFixed(1)} vs ${rivalPts.toFixed(1)}). Big moments: ${swTxt}. Current win chance: ${winP}%.`;
+        const diffTxt = topDiff ? ` Top differential: ${topDiff.player} (${topDiff.net_vs_rival > 0 ? '+' : ''}${topDiff.net_vs_rival} pts).` : '';
+        return `At ${formatOver(currentBall)} ov (CSK ${s.runs}/${s.wickets}), you are ${leadTxt} (${youPts.toFixed(1)} vs ${rivalPts.toFixed(1)}). Big moments: ${swTxt}.${diffTxt} Win chance: ${winP}%.`;
       };
 
       if (!granted) {
-        panel.innerHTML = `<div class="recap-meta">Catch Me Up · ${formatOver(currentBall)} ov</div>${templateRecap()}`;
+        panel.innerHTML = `<div class="recap-meta">Catch Me Up · ${formatOver(currentBall)} ov · Offline</div>${templateRecap()}`;
         return;
       }
 
-      panel.innerHTML = `<div class="recap-meta">Catch Me Up</div>Writing recap...`;
+      panel.innerHTML = `<div class="recap-meta">Catch Me Up · Generating AI recap...</div><span style="color:var(--text-muted);">Summarizing match state & differentials...</span>`;
       try {
-        const facts = JSON.stringify({ over: formatOver(currentBall), score: `${s.runs}/${s.wickets}`, you_pts: youPts.toFixed(1), rival: rival.name, rival_pts: rivalPts.toFixed(1), win_chance: `${winP}%`, top_swings: topSoFar });
-        const txt = await callClaudeRaw('Summarize this fantasy duel in 3 concise Hinglish lines using ONLY the provided facts.', `Recap: ${facts}`, 160);
-        panel.innerHTML = `<div class="recap-meta">Catch Me Up · ${formatOver(currentBall)} ov</div>${txt}`;
+        const facts = JSON.stringify({ over: formatOver(currentBall), score: `${s.runs}/${s.wickets}`, balls_left: TOTAL_BALLS - currentBall, you_pts: youPts.toFixed(1), rival: rival.name, rival_pts: rivalPts.toFixed(1), win_chance: `${winP}%`, top_differential: topDiff, top_swings: topSoFar });
+        const txt = await callClaudeRaw('Summarize this fantasy duel in 3 concise Hinglish lines using ONLY the provided exact facts. Explain what shifted the duel and who decides it.', `Recap: ${facts}`, 180);
+        panel.innerHTML = `<div class="recap-meta">Catch Me Up · ${formatOver(currentBall)} ov · ${getProviderLabel()}</div>${txt}`;
       } catch {
-        panel.innerHTML = `<div class="recap-meta">Catch Me Up · ${formatOver(currentBall)} ov</div>${templateRecap()}`;
+        panel.innerHTML = `<div class="recap-meta">Catch Me Up · ${formatOver(currentBall)} ov · Rule Fallback</div>${templateRecap()}`;
       }
     }
 
@@ -2747,10 +2843,23 @@ html_template = r"""<!DOCTYPE html>
       });
     });
 
-    el('probChart').addEventListener('click', (e) => {
-      const rect = e.currentTarget.getBoundingClientRect();
+    const chartSvg = el('probChart');
+    const chartTip = el('chartTooltip');
+    const ballFromPointer = (clientX) => {
+      const rect = chartSvg.getBoundingClientRect();
+      return Math.round(Math.max(0, Math.min(1, (clientX - rect.left) / rect.width)) * TOTAL_BALLS);
+    };
+    chartSvg.addEventListener('pointermove', (e) => {
+      const b = Math.min(currentBall, ballFromPointer(e.clientX));
+      const snapB = H[b];
+      const wp = pc[b] !== null ? pc[b] : getWinChance(b);
+      chartTip.style.display = 'block';
+      chartTip.textContent = `${formatOver(b)} ov · ${snapB.runs}/${snapB.wickets} · Win ${wp}%`;
+    });
+    chartSvg.addEventListener('pointerleave', () => { chartTip.style.display = 'none'; });
+    chartSvg.addEventListener('click', (e) => {
       stopPlay();
-      setBall(Math.round(Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width)) * TOTAL_BALLS));
+      setBall(ballFromPointer(e.clientX));
     });
 
     el('timelineList').addEventListener('click', (e) => {
@@ -2812,9 +2921,8 @@ html_template = r"""<!DOCTYPE html>
     el('btnCopyRoast').addEventListener('click', async () => { if (!lastRoastText) return; try { await navigator.clipboard.writeText(lastRoastText); el('btnCopyRoast').textContent = '✅ Copied'; setTimeout(() => (el('btnCopyRoast').textContent = '📋 Copy'), 1400); } catch {} });
 
     el('btnTheme').addEventListener('click', () => {
-      if (themeMode === 'auto') { themeMode = 'dark'; document.documentElement.setAttribute('data-theme', 'dark'); el('btnTheme').textContent = 'Dark'; }
-      else if (themeMode === 'dark') { themeMode = 'light'; document.documentElement.setAttribute('data-theme', 'light'); el('btnTheme').textContent = 'Light'; }
-      else { themeMode = 'auto'; document.documentElement.removeAttribute('data-theme'); el('btnTheme').textContent = 'Auto'; }
+      if (themeMode === 'dark') { themeMode = 'light'; document.documentElement.setAttribute('data-theme', 'light'); el('btnTheme').textContent = 'Dark'; }
+      else { themeMode = 'dark'; document.documentElement.setAttribute('data-theme', 'dark'); el('btnTheme').textContent = 'Light'; }
     });
 
     el('btnToggleScorecard').addEventListener('click', () => {
