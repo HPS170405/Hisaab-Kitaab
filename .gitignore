@@ -1,0 +1,18 @@
+# Secrets & environment variables
+.env
+.env.*
+.vercel
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Raw Cricsheet bulk archives (generated/rebuilt locally if retraining)
+ipl_json/
+ipl_json.zip
+balls.csv
+
+# Local assignment docs & scratch
+*.docx
+.DS_Store
+Thumbs.db
