@@ -1194,7 +1194,6 @@ html_template = r"""<!DOCTYPE html>
               <div id="chatBody" style="display:none;margin-top:10px;">
                 <div class="banter-list" id="banterFeed"></div>
                 <div class="chat-composer">
-                  <div class="chat-senders" id="chatSenders"></div>
                   <div class="chat-quick" id="chatQuickRow">
                     <button type="button" class="chat-rx" data-rx="🔥 Kya ball hai!">🔥 Kya ball hai!</button>
                     <button type="button" class="chat-rx" data-rx="😂 Gaya boss!">😂 Gaya boss!</button>
@@ -1202,7 +1201,7 @@ html_template = r"""<!DOCTYPE html>
                     <button type="button" class="chat-rx" data-rx="💛 Whistle Podu!">💛 Whistle Podu!</button>
                   </div>
                   <form class="chat-form" id="chatForm">
-                    <input class="chat-input" id="chatInput" type="text" maxlength="220" placeholder="Message as YOU..." autocomplete="off" />
+                    <input class="chat-input" id="chatInput" type="text" maxlength="220" placeholder="Message the group..." autocomplete="off" />
                     <button type="submit" class="chat-send" id="btnSendChat">Send</button>
                   </form>
                 </div>
@@ -1916,7 +1915,6 @@ html_template = r"""<!DOCTYPE html>
       renderTimeline();
       renderDifferentials(snap);
       renderSpoilerShield();
-      renderChatSenders();
       renderBanterFeed();
       renderSettleContext(snap);
       renderDock();
@@ -2326,7 +2324,6 @@ html_template = r"""<!DOCTYPE html>
     }
 
     const CHAT_STORAGE_KEY = 'hisaab_group_chat_v1';
-    let activeChatSenderId = 'you';
     let chatMessages = [];
     try {
       const saved = localStorage.getItem(CHAT_STORAGE_KEY);
@@ -2341,23 +2338,10 @@ html_template = r"""<!DOCTYPE html>
       try { localStorage.setItem(CHAT_STORAGE_KEY, JSON.stringify(chatMessages.slice(-80))); } catch {}
     }
 
-    function renderChatSenders() {
-      const wrap = el('chatSenders');
-      if (!wrap) return;
-      if (!FRIENDS.some(f => f.id === activeChatSenderId)) activeChatSenderId = FRIENDS[0].id;
-      const activeSender = FRIENDS.find(f => f.id === activeChatSenderId) || FRIENDS[0];
-      wrap.innerHTML = `<span class="chat-sender-lbl">Chat as:</span>` + FRIENDS.map(f => {
-        const isAct = f.id === activeSender.id;
-        return `<button type="button" class="chat-sender ${isAct ? 'active' : ''}" data-chat-sender="${f.id}"><span class="b-dot" style="background:${f.color};"></span>${escapeHtml(f.name)}</button>`;
-      }).join('');
-      const inp = el('chatInput');
-      if (inp) inp.placeholder = `Message as ${activeSender.name}...`;
-    }
-
     function sendChatMessage(rawText) {
       const text = String(rawText || '').trim();
       if (!text) return;
-      const sender = FRIENDS.find(f => f.id === activeChatSenderId) || FRIENDS[0];
+      const sender = getYou();
       const now = new Date();
       const timeLabel = now.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
       chatMessages.push({
@@ -2795,13 +2779,6 @@ html_template = r"""<!DOCTYPE html>
     el('btnCatchMeUp').addEventListener('click', () => requestPermissionOrRun((granted) => runCatchMeUp(granted)));
     el('btnRoast').addEventListener('click', () => requestPermissionOrRun((granted) => agent(granted, 'manual')));
 
-    el('chatSenders').addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-chat-sender]');
-      if (!btn) return;
-      activeChatSenderId = btn.dataset.chatSender;
-      renderChatSenders();
-      el('chatInput').focus();
-    });
     el('chatQuickRow').addEventListener('click', (e) => {
       const rx = e.target.closest('[data-rx]');
       if (!rx) return;
