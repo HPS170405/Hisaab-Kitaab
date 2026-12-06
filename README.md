@@ -1,5 +1,7 @@
 # Hisaab Kitaaab
 
+**Live App:** [https://hisaab-kitaab-sooty.vercel.app/](https://hisaab-kitaab-sooty.vercel.app/)
+
 > **Post-lock fantasy cricket companion for live group duels, win-probability swings, and ball-by-ball banter — built on the IPL 2019 Final (MI 149/8 vs CSK 148/7).**
 
 Once a fantasy contest locks at the toss, normal scorecards stop answering the only questions your friends actually care about: *Who is winning the group right now, what is your real chance of finishing ahead from this exact ball, and which player outcome helps you most on the next delivery?*
